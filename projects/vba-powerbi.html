@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBA + Power BI – claims workflow automation – Benoît SIRDEY</title>
+<meta name="description" content="Outlook VBA macro that turns claim e-mail chains into a semester workbook, feeding a Power BI dashboard. Demo on fictitious data.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <p class="nav"><a href="../index.html">← Back to overview</a></p>
+  <h1>VBA + Power BI – claims workflow automation</h1>
+  <p class="subtitle">Outlook macro → semester workbook → Power BI dashboard</p>
+</header>
+
+<main>
+  <section aria-labelledby="intro">
+    <h2 id="intro">Introduction</h2>
+    <p>This page is based on an automation I built in my professional experience. My team links external providers with the organization and receives a steady flow of claims. When I arrived, they were keyed by hand into an unstructured Excel file, and updating the dashboard took hours.</p>
+    <p>I set up Outlook rules to file the e-mails, a VBA macro that builds and updates each period’s workbook (with a link to every e-mail chain, leaving only the human classification to fill in), and a Power BI dashboard that refreshes on its own. The macro code is mine, with neutral labels; all data and the dashboard shown here are fictitious.</p>
+  </section>
+
+  <div class="note">
+    <strong>Data notice</strong>
+    Every figure, counterparty and reference on this page comes from a fictitious dataset (“Correspondent Bank 01–40”) generated in the exact format produced by the macro. Folder names and team labels in the code are generic.
+  </div>
+
+  <section aria-labelledby="context">
+    <h2 id="context">Context</h2>
+    <p>Payment claims and queries from correspondent banks arrived as e-mail chains, filed by hand into Outlook folders. Building the semi-annual dashboard meant copying each chain into Excel (subject, opening date, category): a slow process that created duplicates and left the Power BI source file in an inconsistent format.</p>
+  </section>
+
+  <section aria-labelledby="built">
+    <h2 id="built">What I built</h2>
+    <h3>1. Outlook VBA macro (<code>ExportClaimsToExcel</code>)</h3>
+    <ol>
+      <li><strong>Target semester.</strong> Works out S1 (Jan–Jun) or S2 (Jul–Dec), or a forced semester, and the file name <code>Claims_Dashboard_{YEAR}_S{SEM}.xlsx</code>.</li>
+      <li><strong>Workbook.</strong> Creates it if missing (3 sheets, headers, mandatory and suggested drop-down lists) or opens the existing one.</li>
+      <li><strong>Chain selection.</strong> Scans the <code>Claims &gt; Payment incident</code> and <code>Claims &gt; Queries</code> folder trees, takes each conversation once (<code>ConversationID</code>) and dates it by its first message, using Outlook’s conversation API to find the real root mail. Only chains that started in the target semester are kept.</li>
+      <li><strong>Append, then de-duplicate.</strong> New chains are appended at the bottom; duplicates (key = subject + opening date) are deleted bottom-up so the topmost row, which may hold manual updates (status, action), is kept.</li>
+      <li><strong>One-click access.</strong> A <code>.msg</code> copy of each chain is saved next to the workbook and the subject cell links to it.</li>
+      <li><strong>Layout and summary.</strong> Formatting, recomputed totals, save, and a message box with rows added and warnings.</li>
+    </ol>
+    <h3>2. Robustness choices</h3>
+    <ul>
+      <li>Late binding: runs without setting any library reference.</li>
+      <li>Clear error messages (missing folder, read-only workbook); no Excel process left running and no half-filled file left behind after an error.</li>
+      <li>Forbidden file-name characters replaced; subjects starting with <code>= + - @</code> protected from being read as formulas.</li>
+      <li>A test checklist (first run, second run, robustness cases) is written in the module header.</li>
+    </ul>
+    <h3>3. Power BI model</h3>
+    <ul>
+      <li>Power Query (M): two functions read any number of semester workbooks from a folder, rename columns by position (robust to header spelling) and unpivot the Queries sheet.</li>
+      <li>Tables <code>Payments</code>, <code>Queries</code> and a DAX <code>Calendar</code>; relationships on opening date and query date.</li>
+      <li>Measures: payment claims, claims solved, claims under progression, % solved, average days to confirmation, % chased, queries count.</li>
+      <li>Two report pages: <em>Overview</em> (slicers, 6 KPI cards, 4 charts) and <em>Claims detail</em> (purpose × status matrix, region split, detail table).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <p>The macro produces a clean, de-duplicated semester workbook in the exact structure the Power BI model expects, so the dashboard refreshes without manual copying. In practice, it saves at least two hours a week, about a working day a month. On the fictitious demo dataset (two semester workbooks), the dashboard shows, with no filter:</p>
+    <table>
+      <thead><tr><th>Measure</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Payment claims</td><td class="num">253</td></tr>
+        <tr><td>% Solved</td><td class="num">89%</td></tr>
+        <tr><td>Claims under progression</td><td class="num">28</td></tr>
+        <tr><td>Average days to confirmation</td><td class="num">1.3</td></tr>
+        <tr><td>% Chased</td><td class="num">34%</td></tr>
+        <tr><td>Queries</td><td class="num">276</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof">Proof</h2>
+    <figure>
+      <img src="../assets/img/claims-overview.png" alt="Power BI Overview page: six KPI cards (253 payment claims, 89% solved, 28 under progression, 1.3 average days to confirmation, 34% chased, 276 queries) and four charts by month, issue, source and query type." width="2934" height="1674">
+      <figcaption>Power BI – Overview page (fictitious data).</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/claims-detail.png" alt="Power BI Claims detail page: matrix of payment claims by purpose and status (225 solved, 28 under progression, 253 in total) and donut chart by region." width="2934" height="670">
+      <figcaption>Power BI – Claims detail page, purpose × status matrix and region split (fictitious data).</figcaption>
+    </figure>
+
+    <h3>Excerpt 1 – one row per conversation, dated by its first message</h3>
+    <p>Every mail is grouped by <code>ConversationID</code> in a dictionary that keeps the earliest and the latest message of the chain.</p>
+<pre><code>' Key = ConversationID; value = Array(first date, first subject,
+' first EntryID, purpose, latest date, latest EntryID).
+Private Sub CollectChains(ByVal fld As Outlook.Folder, ByVal purpose As String, ByVal chains As Object)
+    Dim itm As Object, m As Outlook.MailItem, subFld As Outlook.Folder
+    Dim key As String, d As Date, rec As Variant
+
+    For Each itm In fld.Items
+        If TypeOf itm Is Outlook.MailItem Then
+            Set m = itm
+            key = m.ConversationID
+            If Len(key) = 0 Then key = "ENTRY:" &amp; m.EntryID
+            d = MailDate(m)
+            If Not chains.Exists(key) Then
+                chains.Add key, Array(d, m.Subject, m.EntryID, purpose, d, m.EntryID)
+            Else
+                rec = chains(key)
+                If d &lt; rec(0) Then              ' older message: new chain start
+                    rec(0) = d: rec(1) = m.Subject: rec(2) = m.EntryID: rec(3) = purpose
+                End If
+                If d &gt; rec(4) Then              ' newer message: latest reply
+                    rec(4) = d: rec(5) = m.EntryID
+                End If
+                chains(key) = rec
+            End If
+        End If
+    Next itm
+
+    For Each subFld In fld.Folders            ' recurse into sub-folders
+        CollectChains subFld, purpose, chains
+    Next subFld
+End Sub</code></pre>
+
+    <h3>Excerpt 2 – keep only chains that started in the semester</h3>
+    <p>The real root of the conversation is looked up only when the chain could belong to the semester, which avoids useless calls to the conversation API.</p>
+<pre><code>For Each k In chains.Keys
+    rec = chains(k)
+    ' A chain whose oldest stored mail predates the semester cannot
+    ' have started in it: no need to query the conversation.
+    If rec(0) &gt;= semStart Then
+        If USE_CONVERSATION_ROOT Then
+            ResolveConversationRoot rec       ' finds an older root, e.g. in Sent Items
+            chains(k) = rec
+        End If
+        If rec(0) &gt;= semStart And rec(0) &lt; semEnd Then
+            selKeys(n) = k: selDates(n) = rec(0): n = n + 1
+        End If
+    End If
+Next k
+' ...then insertion sort by first-mail date (oldest first)</code></pre>
+
+    <h3>Excerpt 3 – de-duplication that preserves manual work</h3>
+    <p>Rows are read top-down; any later row with the same key is a duplicate. Its link is moved onto the kept row, then duplicates are deleted bottom-up so row numbers stay valid.</p>
+<pre><code>Set seen = CreateObject("Scripting.Dictionary")
+Set dupRows = New Collection
+For r = 2 To lastRow
+    subj = LCase$(Trim$(CellText(ws.Cells(r, COL_SUBJECT).Value)))
+    If Len(subj) &gt; 0 Then
+        key = subj &amp; "|" &amp; DateKey(ws.Cells(r, COL_OPENING).Value)
+        If seen.Exists(key) Then
+            TransferLink ws, ws.Cells(r, COL_SUBJECT), ws.Cells(seen(key), COL_SUBJECT)
+            dupRows.Add r
+        Else
+            seen.Add key, r                   ' first (topmost) occurrence is kept
+        End If
+    End If
+Next r
+
+For i = dupRows.Count To 1 Step -1            ' bottom-up deletion
+    ws.Rows(dupRows(i)).Delete
+Next i</code></pre>
+
+    <h3>Excerpt 4 – clean exit on error</h3>
+<pre><code>ErrCleanup:
+    ' Release Excel without saving anything the macro opened or created.
+    ' A workbook that was already open in the user's Excel is left open
+    ' (unsaved) so that nothing typed by the user is lost.
+    On Error Resume Next
+    If openedByMacro Then xlWb.Close False
+    If createdExcel Then xlApp.Quit
+    If createdFile Then Kill fullPath   ' no half-filled new workbook left
+    MsgBox errMsg, vbCritical, "ExportClaimsToExcel - error"
+    GoTo CleanExit</code></pre>
+
+    <h3>Excerpt 5 – DAX measures</h3>
+<pre><code>Payment claims           = COUNTROWS ( Payments )
+Claims solved            = CALCULATE ( [Payment claims], Payments[Status] = "Solved" )
+Claims under progression = CALCULATE ( [Payment claims], Payments[Status] = "UNDER PROGRESSION" )
+% Solved                 = DIVIDE ( [Claims solved], [Payment claims] )
+Avg days to confirmation = AVERAGE ( Payments[Days to confirmation] )
+% Chased                 = DIVIDE ( CALCULATE ( [Payment claims], Payments[Chased] = "Yes" ), [Payment claims] )
+Queries count            = COUNTROWS ( Queries )</code></pre>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <ul>
+      <li>Outlook VBA: Outlook and Excel object models, <code>Scripting.Dictionary</code>, <code>FileSystemObject</code>, late binding</li>
+      <li>Excel: data validation, structured semester workbooks</li>
+      <li>Power BI Desktop: Power Query (M), data model, DAX</li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="../index.html">← Back to overview</a></p>
+</main>
+
+<footer class="site">
+  <p>Benoît SIRDEY · Fictitious data only.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python – automated financial morning brief (v1) – Benoît SIRDEY</title>
+<meta name="description" content="Version 1 of a Python script that collects market headlines, asks a language model for a structured summary and e-mails it every day.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <p class="nav"><a href="../index.html">← Back to overview</a></p>
+  <h1>Python – automated financial morning brief (v1)</h1>
+  <p class="subtitle">Headlines → AI summary → e-mail, once a day</p>
+</header>
+
+<main>
+  <div class="note">
+    <strong>Version 1 – read this first</strong>
+    The headline extraction reads the HTML structure of finance.yahoo.com. Yahoo Finance offers no official API for this use and its page layout changes over time, so this extraction probably no longer works as is and may break again. The page documents the design of the first version. All credentials have been removed from the published code and replaced by environment variables.
+  </div>
+
+  <section aria-labelledby="intro">
+    <h2 id="intro">Introduction</h2>
+    <p>When I was starting to code, I wanted a personal financial brief in my inbox every morning, in a format that suited me. It was one of my first real projects, and I used it daily for about a month before moving to more direct ways of working with AI.</p>
+    <p>I keep it here because the idea behind it matters more than ever: a short Python script that calls a language model through an API can turn unstructured information, such as news, into a structured daily report, at a fraction of the cost of running a full AI tool. It is no longer in use and is shown to illustrate skills rather than as a working tool, mainly because scraping a web page’s HTML is not suitable for the long term.</p>
+  </section>
+
+  <section aria-labelledby="context">
+    <h2 id="context">Context</h2>
+    <p>Following the markets every day means scanning dozens of headlines before the information becomes useful. The goal was a short, structured brief delivered to my inbox at a fixed time, with no manual step.</p>
+  </section>
+
+  <section aria-labelledby="built">
+    <h2 id="built">What I built</h2>
+    <h3>Architecture</h3>
+<pre class="diagram">  scheduler (Paris time, once a day)
+        │
+        ▼
+  headless Firefox (Selenium) ── loads finance.yahoo.com, waits for headlines
+        │
+        ▼
+  BeautifulSoup ── extracts (headline, link) pairs from the page HTML
+        │
+        ▼
+  language-model API ── prompt: analyst role, ≤ 10 paragraphs,
+        │                          ≤ 1,000 words, themes, closing view
+        ▼
+  SMTP over SSL ── sends the brief as a plain-text e-mail
+        │
+        └── waits, then loops to the next day</pre>
+    <h3>Technical choices</h3>
+    <ul>
+      <li><strong>Selenium rather than a plain HTTP request</strong>, because the headlines are rendered by JavaScript; the script waits until <code>h3</code> elements are present and retries on time-out.</li>
+      <li><strong>Prompt as a specification:</strong> role, audience (investor), selection rule (no secondary or repeated items), format (maximum 10 paragraphs, 1,000 words, in French), required themes (macro trends, markets, corporate moves, regulation) and a closing section, with an objective tone and an explicit answer if no article is received.</li>
+      <li><strong>Standard library e-mail</strong> (<code>smtplib</code>, <code>email.mime</code>) with an app password, so no third-party mail service.</li>
+    </ul>
+    <h3>What a version 2 would change</h3>
+    <ul>
+      <li>Use a licensed news API or RSS feed instead of parsing a web page.</li>
+      <li>Pass article text, not only links: a chat model does not open URLs on its own, so the brief relies on headlines.</li>
+      <li>Replace the infinite loop with a system scheduler (cron, Task Scheduler) and add logging.</li>
+      <li>Drop the “investment recommendation” section, or label it clearly as non-advice.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <p>Once a day, at a fixed Paris time, the script sends an e-mail titled <code>Daily Finance News Summary - YYYY-MM-DD</code>. No saved output of the original runs is available, so none is shown here. The expected format, as set by the prompt, is:</p>
+    <ul>
+      <li>up to 10 paragraphs, 1,000 words at most, written in French;</li>
+      <li>each paragraph groups related headlines into one theme (macroeconomic trend, market move, company news, policy or regulatory decision);</li>
+      <li>a closing section with an investment view argued from the summarized news;</li>
+      <li>if no headline was collected, a short message saying that nothing was received.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof">Proof</h2>
+    <h3>Headline extraction</h3>
+<pre><code># Headlines are &lt;h3&gt; elements wrapped in a link; relative links are made absolute.
+soup = BeautifulSoup(html, "html.parser")
+articles = []
+for tag in soup.select("h3"):
+    title = tag.get_text(strip=True)
+    a_tag = tag.find_parent("a")
+    if a_tag and a_tag.get("href"):
+        link = a_tag["href"]
+        if not link.startswith("http"):
+            link = "https://finance.yahoo.com" + link
+        articles.append((title, link))</code></pre>
+
+    <h3>Summary request</h3>
+<pre><code># Any chat-completion API can be plugged in; key and model come from the environment.
+client = OpenAI(api_key=os.environ["LLM_API_KEY"], base_url=os.environ.get("LLM_BASE_URL"))
+
+prompt = f"Today is {datetime.date.today()}. ... Articles are here :"
+for title, link in articles:
+    prompt += f" {title} : {link} \n"
+
+response = client.chat.completions.create(
+    model=os.environ["LLM_MODEL"],
+    messages=[{"role": "user", "content": prompt}],
+    temperature=0.7,
+)
+summary = response.choices[0].message.content</code></pre>
+
+    <h3>Delivery</h3>
+<pre><code>msg = MIMEMultipart()
+msg["From"], msg["To"] = os.environ["SMTP_USER"], os.environ["BRIEF_RECIPIENT"]
+msg["Subject"] = f"Daily Finance News Summary - {datetime.date.today()}"
+msg.attach(MIMEText(summary, "plain", "utf-8"))
+
+with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+    server.login(os.environ["SMTP_USER"], os.environ["SMTP_APP_PASSWORD"])
+    server.sendmail(msg["From"], msg["To"], msg.as_string())</code></pre>
+
+    <p>Full sanitized script (plain text): <a href="../assets/code/morning_brief_v1.py">morning_brief_v1.py</a></p>
+    <p>See also: <a href="qmf-monte-carlo.html#python">the Python part of the Quantitative Methods for Finance project</a> (multi-asset simulation with pandas and NumPy).</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <ul>
+      <li>Python 3</li>
+      <li>Selenium (headless Firefox), BeautifulSoup</li>
+      <li>Language-model API through a chat-completion client (OpenAI-compatible SDK)</li>
+      <li><code>smtplib</code>, <code>email.mime</code>, <code>pytz</code></li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="../index.html">← Back to overview</a></p>
+</main>
+
+<footer class="site">
+  <p>Benoît SIRDEY · No credentials are published on this site.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample analysis report – AI &amp; Automation – Benoît SIRDEY</title>
+<meta name="description" content="Full sample report produced by the automated equity analysis workflow. Illustrative output – not investment advice.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site" lang="en-US">
+  <p class="nav"><a href="ai-automation.html">← Back to the AI &amp; Automation project</a></p>
+  <h1>Sample analysis report</h1>
+  <p class="subtitle">Full output of the automated workflow for one stock</p>
+</header>
+<main>
+  <div class="note" lang="en-US">
+    <strong>Illustrative output of an automated workflow – not investment advice.</strong>
+    This report is reproduced as the pipeline wrote it, in French, at the date shown in its header. Prices and figures are those of that date and are not updated. Source links have been removed; the sources stay listed by name at the end.
+  </div>
+  <h2>Analyse — Stride, Inc. (LRN, NYSE)</h2>
+<p><em>Analyse du 2026-12-12 · cours 80,45 USD au 2026-12-11 · comptes en USD · exercice clos le 30/06 · type d'entreprise générale · données : script v1.3.1 (Yahoo Finance du 2026-12-12 ; comptes SEC intégrés), rapport annuel 10-K FY2026 (déposé le 2026-08-05), sources web listées en fin de fiche.</em></p>
+<h3>Synthèse</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Croissance non rentable</strong></td>
+<td style="text-align: center;">Non</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Argent des clients</strong></td>
+<td style="text-align: center;">Oui — produits constatés d'avance (deferred revenue), 20,6 M USD : service payé d'avance, montant faible (0,8 % du CA), aucune part bloquée par la loi identifiée, aucun retraitement</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Décision (recommandation informative)</strong></td>
+<td style="text-align: center;">ACHAT — qualité ≥ 6,5, aucun critère éliminatoire, cours ≤ prix d'achat</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Note de qualité (sections 1 à 3)</strong></td>
+<td style="text-align: center;">8,2 / 10 (8,20 non arrondi) — seuil d'achat 6,5 — confiance élevée</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Note globale</strong></td>
+<td style="text-align: center;">7,7 / 10</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Critères éliminatoires</strong></td>
+<td style="text-align: center;">aucun</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Fair price (juste prix)</strong></td>
+<td style="text-align: center;">115,18 USD (fourchette 86,78 – 139,92) — moyenne du modèle et de la valeur des comparables (89,97), le modèle dépassant 1.5 fois cette valeur</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Prix d'achat max</strong></td>
+<td style="text-align: center;">80,63 USD — marge de sécurité exigée 30 %</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Écart actuel</strong></td>
+<td style="text-align: center;">cours en dessous du prix d'achat de 0,2 % (décote de 30,2 % sur le juste prix)</td>
+</tr>
+</tbody>
+</table>
+<p>Conclusion : ACHAT. ROIC de 28,3 % contre un WACC de 8,5 %, trésorerie nette de 540 M USD hors loyers, FCF − SBC de 274,5 M USD, aucune dégradation publiée depuis le 2026-10-29. Le fair price retient la moyenne en raison de la règle de contrôle des comparables : le modèle (140,39 USD) dépasse 1,5 fois la valeur par les multiples des pairs (89,97 USD). Au cours de 80,45 USD, le marché intègre une baisse de 4,1 % par an du FCF pendant 10 ans (DCF inversé). Point d'attention : croissance arrêtée (CA +4,7 % en FY2026, inscrits −2,5 % au T1 FY2027) et titre à 21,2 % sous son plus haut d'un an sans cause documentée.</p>
+<h3>Données clés et sources</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Donnée (M USD)</td>
+<td style="text-align: center;">FY2023</td>
+<td style="text-align: center;">FY2024</td>
+<td style="text-align: center;">FY2025</td>
+<td style="text-align: center;">FY2026</td>
+<td style="text-align: center;">Source</td>
+</tr>
+<tr>
+<td style="text-align: center;">Chiffre d'affaires</td>
+<td style="text-align: center;">1 837,4</td>
+<td style="text-align: center;">2 040,1</td>
+<td style="text-align: center;">2 405,3</td>
+<td style="text-align: center;">2 518,1</td>
+<td style="text-align: center;">[S] SEC ; [R] 10-K FY2026 p. 50</td>
+</tr>
+<tr>
+<td style="text-align: center;">Résultat opérationnel (EBIT)</td>
+<td style="text-align: center;">165,5</td>
+<td style="text-align: center;">249,6</td>
+<td style="text-align: center;">360,1</td>
+<td style="text-align: center;">450,8</td>
+<td style="text-align: center;">[S] SEC ; [R] 10-K (FY2025 après 59,5 de dépréciation)</td>
+</tr>
+<tr>
+<td style="text-align: center;">Résultat net part du groupe</td>
+<td style="text-align: center;">126,9</td>
+<td style="text-align: center;">204,2</td>
+<td style="text-align: center;">287,9</td>
+<td style="text-align: center;">338,2</td>
+<td style="text-align: center;">[S] ; [R]</td>
+</tr>
+<tr>
+<td style="text-align: center;">Flux de trésorerie opérationnel</td>
+<td style="text-align: center;">203,2</td>
+<td style="text-align: center;">278,8</td>
+<td style="text-align: center;">432,8</td>
+<td style="text-align: center;">433,8</td>
+<td style="text-align: center;">[S] ; [R] p. 66</td>
+</tr>
+<tr>
+<td style="text-align: center;">FCF − SBC (après capex complets et crédit-bail)</td>
+<td style="text-align: center;">133,5 (non retraité)</td>
+<td style="text-align: center;">163,5</td>
+<td style="text-align: center;">316,3</td>
+<td style="text-align: center;">274,5</td>
+<td style="text-align: center;">[S] après complete</td>
+</tr>
+<tr>
+<td style="text-align: center;">Dette nette hors loyers</td>
+<td style="text-align: center;">−52,8</td>
+<td style="text-align: center;">−277,6</td>
+<td style="text-align: center;">−568,9</td>
+<td style="text-align: center;">−540,0</td>
+<td style="text-align: center;">[S]</td>
+</tr>
+<tr>
+<td style="text-align: center;">Dette nette loyers inclus</td>
+<td style="text-align: center;">21,1</td>
+<td style="text-align: center;">−164,1</td>
+<td style="text-align: center;">−435,5</td>
+<td style="text-align: center;">−412,0</td>
+<td style="text-align: center;">[S]</td>
+</tr>
+<tr>
+<td style="text-align: center;">Nombre d'actions (M)</td>
+<td style="text-align: center;">43,0</td>
+<td style="text-align: center;">43,2</td>
+<td style="text-align: center;">43,5</td>
+<td style="text-align: center;">41,5</td>
+<td style="text-align: center;">[S] ; [R] bilan (41 477 230 titres)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Norme comptable et dettes locatives :</strong> US GAAP. Les dettes locatives (crédit-bail informatique 116,9 M et location simple 11,1 M au 30/06/2026) sont exclues de la dette nette retenue ; en contrepartie, les remboursements de crédit-bail (56,9 M en FY2026, 41,5 M en FY2025, 40,9 M en FY2024) sont déduits du FCF (règle B3), ce qui évite de compter deux fois le coût des ordinateurs fournis aux élèves. <strong>Recoupement Yahoo / rapport annuel :</strong> CA, résultat net, flux opérationnel et nombre d'actions identiques au 10-K (écart &lt; 1 %). EBIT FY2026 : Yahoo 452,9 M contre 450,8 M au 10-K (0,5 %) ; EBIT FY2025 : Yahoo 393,7 M contre 360,1 M (−8,5 %, rupture de série) : 10-K retenu. Dette brute : 418,0 M d'obligations convertibles (nominal 420,0 M) + 116,9 M de crédit-bail + 11,1 M de location simple = 546,0 M, conforme au bilan. Le capex SEC (balises XBRL) omettait la R&amp;D de programmes capitalisée (16,7 M en FY2026) : réintégrée, ce qui retrouve les chiffres de Yahoo (78,8 M). <strong>Données saisies (commande complete) :</strong> comptes SEC FY2017 à FY2026 (10-K déposés du 2018-08-08 au 2026-08-05, API companyfacts, tableau complet imprimé par la commande) ; ajouts manuels sourcés du 10-K FY2026 p. 66 et note Leases : CapitalExpenditure FY2024 −61,6 M, FY2025 −60,0 M, FY2026 −78,8 M (immobilisations + logiciels + programmes capitalisés) ; LeasePayments 40,9 / 41,5 / 56,9 M ; CapitalLeaseObligations 113,5 / 133,4 / 128,0 M. <strong>Alertes du script :</strong> (1) dépréciations « goodwill uniquement » : confirmé, aucune dépréciation de goodwill déclarée ; la dépréciation de 59,5 M de FY2025 (Galvanize) porte sur des actifs incorporels et droits d'utilisation, traitée en 2.8. (2) Rupture de série sur OperatingIncome : expliquée ci-dessus (10-K retenu). (3) Échéancier du script : il place les 420 M en « 3e année » ; le 10-K (note 7) indique l'échéance au 01/09/2027, soit l'exercice FY2028 (2e année). (4) Consensus à 3 analystes seulement : la croissance court terme suit la guidance de la société (règle C4). (5) FCF − SBC des 12 derniers mois (343,7 M, au 2026-09-30) supérieur de 25 % à la médiane 3 ans (274,5 M) : écart &lt; 30 %, médiane retenue (prudente) ; le Q1 est saisonnièrement négatif et très volatil (flux opérationnel −124,8 M contre −195,8 M un an plus tôt).</p>
+<h3>1. Macroéconomique et sectoriel — note de section 8,1 / 10</h3>
+<h4>1.1 Cycle économique et profil</h4>
+<p>Les clients sont des écoles publiques financées par les budgets des États, par élève. Lors du ralentissement de 2022-2023, le CA a progressé de 9,8 % puis 8,9 % et la marge opérationnelle est restée à 9,3 % puis 9,0 % ; en 2020-2021 le CA a augmenté (+2,5 %, +47,7 %). Aucune sensibilité au cycle économique n'est observée dans les comptes. Lecture : profil défensif ; le risque est budgétaire et réglementaire, pas conjoncturel. <strong>Verdict 2.</strong></p>
+<h4>1.2 Exposition aux devises</h4>
+<p>Activité facturée en dollars à des écoles américaines ; ventes internationales (écoles privées, expatriés) non significatives selon le 10-K. Aucun instrument de couverture nécessaire. <strong>Verdict 2.</strong></p>
+<h4>1.3 Régulation et risque politique</h4>
+<p>Le 10-K (facteurs de risque, p. 17-20) place en premier risque la dépendance aux montants de financement par élève fixés par les États, le renouvellement des chartes des écoles virtuelles, les recours d'opposants aux écoles à charte et les nouvelles lois. Aucun texte daté et chiffré n'est identifié dans les documents lus : risque réel mais sans échéance. <strong>Verdict 1.</strong></p>
+<h4>1.4 Tendance structurelle et narratif sectoriel</h4>
+<p>Constats sourcés (10-K p. 5) : 75 % des parents ont envisagé un changement d'école (enquête de janvier 2026) ; 3,4 millions d'élèves scolarisés à domicile (estimation de mai 2026). Mais les inscriptions du segment généraliste baissent (−2,5 % sur FY2026 ; inscriptions totales du 1er trimestre FY2027 −2,5 %), seule la formation de carrière progresse (+13,9 % sur FY2026, +2,0 % au T1 FY2027). Le narratif n'est pas dans le prix (cours encore à −21,2 % de son plus haut d'un an), mais la tendance est mitigée. <strong>Verdict 1.</strong></p>
+<h4>1.5 Exposition géographique et risque pays</h4>
+<p>Activité aux États-Unis, 92 écoles généralistes dans 31 États et le district de Columbia, 57 programmes de carrière dans 25 États (10-K p. 5) : pays stable et zones diversifiées, sans client supérieur à 10 % du CA. Prime pays Damodaran des États-Unis 0,23 %. <strong>Verdict 2.</strong></p>
+<h3>2. Comptable et financier — note de section 8,5 / 10</h3>
+<h4>2.1 Spread ROIC − WACC</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">2022</td>
+<td style="text-align: center;">2023</td>
+<td style="text-align: center;">2024</td>
+<td style="text-align: center;">2025</td>
+<td style="text-align: center;">2026</td>
+</tr>
+<tr>
+<td style="text-align: center;">ROIC</td>
+<td style="text-align: center;">5,2 %</td>
+<td style="text-align: center;">9,3 %</td>
+<td style="text-align: center;">11,5 %</td>
+<td style="text-align: center;">12,6 %</td>
+<td style="text-align: center;">18,7 %</td>
+<td style="text-align: center;">26,1 %</td>
+<td style="text-align: center;">28,3 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">Spread contre WACC de 8,5 %</td>
+<td style="text-align: center;">−3,3</td>
+<td style="text-align: center;">+0,8</td>
+<td style="text-align: center;">+3,0</td>
+<td style="text-align: center;">+4,1</td>
+<td style="text-align: center;">+10,2</td>
+<td style="text-align: center;">+17,6</td>
+<td style="text-align: center;">+19,8</td>
+</tr>
+</tbody>
+</table>
+<p>WACC 8,5 % (détail en 4.1). Le spread est positif sur les six derniers exercices et en forte hausse ; il était négatif avant 2021 (ROIC 2,9 % à 5,4 % en 2017-2018). Le ROIC est calculé sur capitaux propres + dette − trésorerie, base réduite par la forte trésorerie. <strong>Verdict 2.</strong></p>
+<h4>2.2 Croissance du chiffre d'affaires</h4>
+<p>CAGR 12,3 % sur 2017-2026 (9 ans), 11,1 % sur 2022-2026. Croissance irrégulière : +47,7 % en 2021 (pandémie), +9,8 %, +8,9 %, +11,0 %, +17,9 %, puis +4,7 % en FY2026. Elle est surtout organique (acquisitions de 2020 : 168,0 M). Détail FY2026 (10-K p. 50) : formation générale −2,1 % (1 417,8 M), carrière collège-lycée +19,1 % (1 043,7 M), adultes −29,6 % (56,6 M). T1 FY2027 : +3,0 %. <strong>Verdict 1</strong> (positif mais irrégulier et en décélération).</p>
+<h4>2.3 Marge opérationnelle</h4>
+<p>Marge : 9,0 % (2023), 12,2 % (2024), 15,0 % (2025, soit 17,4 % hors dépréciation de 59,5 M), 17,9 % (2026). Hausse portée par des frais commerciaux et administratifs plus bas (19,8 % du CA contre 21,8 %). Au T1 FY2027 le résultat opérationnel ajusté recule de 3,1 % (78,6 M contre 81,1 M). <strong>Verdict 2.</strong></p>
+<h4>2.4 Structure de la dette</h4>
+<p>Dette nette négative : −540,0 M hors loyers (−412,0 M loyers inclus) ; dette nette / FCF moyen 3 ans −1,62x ; couverture des intérêts 38,3x. Dette : obligations convertibles 420 M à 1,125 %, échéance le 01/09/2027, couvertes par 958 M de trésorerie et placements courants, plus des contrats d'achat d'options plafonnés (capped call, plafond 86,17 USD). Contre-arguments : le crédit-bail a grimpé à 190,1 M au 30/09/2026 (116,9 M au 30/06), et la trésorerie du T1 baisse de 150 M pour des raisons saisonnières (884,2 M contre 1 034,1 M, communiqué du 2026-10-20). <strong>Verdict 2.</strong></p>
+<h4>2.5 Qualité du résultat</h4>
+<p>Flux opérationnel / résultat net : 1,60x, 1,37x, 1,50x, 1,28x (2023-2026) ; écart toujours favorable au cash. Nuance : après capex complets, crédit-bail et SBC, le FCF − SBC (274,5 M) représente 81 % du résultat net 2026 (338,2 M), car l'entreprise finance ses ordinateurs par crédit-bail et capitalise logiciels et programmes (78,8 M). <strong>Verdict 2</strong> (règle de la grille : flux opérationnel / RN ≥ 1).</p>
+<h4>2.6 Liquidité générale</h4>
+<p>Ratio de liquidité 5,94x (2026), 5,39x (2025), 5,10x (2024). BFR commercial 656,3 M (créances 664,8 M, stocks 38,2 M, fournisseurs 46,7 M) : créances à 96 jours de CA, nature de client (États et districts) à faible risque mais forte saisonnalité (créances 854,8 M au 30/09/2026). <strong>Verdict 2.</strong></p>
+<h4>2.7 Stocks</h4>
+<p>Stocks 38,2 M (+1,8 % contre CA +4,7 %), rotation 9 jours (20 jours en 2017). Stocks de kits pédagogiques en baisse relative. <strong>Verdict 2.</strong></p>
+<h4>2.8 Qualité des acquisitions</h4>
+<p>Goodwill stable à 246,7 M depuis 2023, aucune dépréciation de goodwill déclarée (SEC). En FY2025, dépréciation de 59,5 M sur Galvanize (actifs incorporels 32,2 M et droits d'utilisation, sortie de locaux, 10-K, note Impairment of long-lived assets). Les acquisitions de 2020 (168,0 M, Galvanize, Tech Elevator, MedCerts) donnent une activité adulte en recul (56,6 M, −29,6 % en FY2026, 99,7 M en FY2024). ROIC global en hausse. <strong>Verdict 1</strong> (dépréciation isolée).</p>
+<h4>2.9 Projections</h4>
+<p>Consensus Yahoo (3 analystes, extraction du 2026-12-12 : BPA ajusté FY2027 9,00 USD et FY2028 9,61 USD, inchangés ; chiffres de la précédente fiche, sans nouvelle publication) : BPA ajusté FY2027 9,00 USD (+8 %), FY2028 9,61 USD (+6,8 %) ; CA FY2027 2 571 M (+2,1 %), FY2028 2 690 M (+4,6 %). Révisions : BPA FY2027 passé de 8,73 à 9,00 en 30 jours (1 hausse, 1 baisse sur 30 jours). Objectifs de cours : 90 à 115 USD, moyenne 102,5 USD. Guidance FY2027 (communiqué du 2026-10-20) : CA 2,530 à 2,610 Md, résultat opérationnel ajusté 500 à 530 M (FY2026 : 498,4 M), capex 70 à 80 M. Historique de guidance FY2026 : fourchette d'octobre 2025 CA 2,480-2,555 Md et résultat ajusté 475-500 M ; atterrissage 2 518 M et 498,4 M, dans la fourchette (communiqués 2025-10-28 et 2026-08-04). Le T1 FY2027 est mitigé : CA +3,0 %, BPA ajusté 1,37 contre 1,52 (−9,9 %), inscriptions −2,5 % mais revenu par inscription +7,0 %. Scénarios : bas = FCF −3 % sur 2 ans puis 2 % ; central = +5 % sur 3 ans puis 5 % déclinant ; haut = +10 % sur 3 ans puis 8 %. <strong>Verdict 1</strong> (révisions stables, historique correct, tendance du T1 plus faible).</p>
+<h3>3. Business model et gouvernance — note de section 7,8 / 10</h3>
+<h4>3.1 Avantage compétitif</h4>
+<p>Mécanismes : offre intégrée « école en tant que service » (programme, technologie, enseignants, support) avec des contrats de durée moyenne supérieure à 5 ans et reconduction automatique (10-K p. 4), barrières réglementaires (chartes d'écoles virtuelles), 25 ans de programmes et d'outils propriétaires. Preuve chiffrée : ROIC supérieur au WACC six exercices de suite, 28,3 % en 2026. Concurrents : Connections Academy (Pearson), Lincoln Learning, StrongMind, programmes d'État. <strong>Verdict 2.</strong></p>
+<h4>3.2 Concentration clients et fournisseurs</h4>
+<p>Aucun contrat supérieur à 10 % du CA en FY2024, FY2025, FY2026 (10-K p. 71). Mais les revenus dépendent d'écoles dont les chartes peuvent être révoquées, et un fournisseur unique gère l'assemblage et l'expédition des kits (facteurs de risque), avec une dépendance à AWS et Azure. <strong>Verdict 1.</strong></p>
+<h4>3.3 Pouvoir de fixation des prix</h4>
+<p>Marge brute : 35,4 % (2022), 35,2 % (2023), 37,4 % (2024), 39,2 % (2025), 37,8 % (2026) ; marge opérationnelle 9,3 % → 9,0 % → 12,2 %. Marge maintenue pendant l'inflation 2021-2023 ; revenu par inscription +7,0 % au T1 FY2027 (communiqué du 2026-10-20). Nuance : les prix suivent le financement par élève fixé par les États. <strong>Verdict 2.</strong></p>
+<h4>3.4 Alignement dirigeants / actionnaires</h4>
+<p>Dirigeants et administrateurs détiennent 4,9 % du capital (2 045 600 titres), dont 3,2 % pour Dylan Haggart (représentant du fonds Fivespan) ; l'ancien PDG 1,7 % (DEF 14A du 2026-10-27). Rémunération : 60 % à 70 % des attributions en actions de performance, fondées sur le résultat opérationnel ajusté (qui exclut la rémunération en actions) et la progression du cours en taux annuel composé ; pas de critère de ROIC. Un point favorable sur deux. <strong>Verdict 1.</strong></p>
+<h4>3.5 Historique d'allocation du capital</h4>
+<p>FY2026 : 188,7 M de rachats, soit environ 81,5 USD par titre (2,31 M titres, hausse des actions auto-détenues du bilan), inférieurs au juste prix calculé de 115,18 USD (pas de plafond). Le nombre d'actions passe de 43,5 M à 41,5 M. Aucun dividende. Points négatifs : acquisitions de 2020 dépréciées en partie (Galvanize), obligations convertibles émises en 2020 avec un coût de 60,4 M de contrats plafonnés, rémunération en actions de 40,3 M. Pas de rachat au T1 FY2027. Un comité d'allocation du capital a été créé le 2026-10-08. <strong>Verdict 1.</strong></p>
+<h4>3.6 Structure de gouvernance</h4>
+<p>Une voix par action (DEF 14A) ; conseil de 8 administrateurs, président indépendant (Steven Fink) depuis la séparation des rôles. Points faibles : départ immédiat du PDG James Rhyu le 29/07/2026 (8-K du 2026-07-30), nouveau PDG de 71 ans, accord de coopération avec le fonds activiste Fivespan le 2026-10-08, renouvellement du conseil. <strong>Verdict 1.</strong></p>
+<h3>4. Valorisation — note de section 6,2 / 10 (4.3 calculé par la grille)</h3>
+<h4>4.1 Valeur intrinsèque</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Hypothèse</td>
+<td style="text-align: center;">Bas</td>
+<td style="text-align: center;">Central</td>
+<td style="text-align: center;">Haut</td>
+<td style="text-align: center;">Justification et source</td>
+</tr>
+<tr>
+<td style="text-align: center;">Modèle (règle A9)</td>
+<td style="text-align: center;">dcf</td>
+<td style="text-align: center;">dcf</td>
+<td style="text-align: center;">dcf</td>
+<td style="text-align: center;">CA +4,7 % en FY2026 (&lt; 25 %) : DCF sur le FCF</td>
+</tr>
+<tr>
+<td style="text-align: center;">FCF de départ (M USD)</td>
+<td style="text-align: center;">274,5</td>
+<td style="text-align: center;">274,5</td>
+<td style="text-align: center;">274,5</td>
+<td style="text-align: center;">Médiane 3 ans du FCF − SBC après crédit-bail et R&amp;D capitalisée ; 12 derniers mois (au 2026-09-30) 343,7 M (+25 %), écart &lt; 30 %, médiane retenue (prudent)</td>
+</tr>
+<tr>
+<td style="text-align: center;">Intérêts reçus retirés (règle A6)</td>
+<td style="text-align: center;">aucun</td>
+<td style="text-align: center;">aucun</td>
+<td style="text-align: center;">aucun</td>
+<td style="text-align: center;">Yahoo n'en fournit pas ; non retirés (limite signalée)</td>
+</tr>
+<tr>
+<td style="text-align: center;">Impôt normatif (règle A7)</td>
+<td style="text-align: center;">sans objet</td>
+<td style="text-align: center;">sans objet</td>
+<td style="text-align: center;">sans objet</td>
+<td style="text-align: center;">Taux effectif moyen 3 ans 23,9 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">Croissance court terme</td>
+<td style="text-align: center;">−3,0 % sur 2 ans</td>
+<td style="text-align: center;">5,0 % sur 3 ans</td>
+<td style="text-align: center;">10,0 % sur 3 ans</td>
+<td style="text-align: center;">Guidance FY2027 (communiqué du 2026-10-20) : CA 2,530 à 2,610 Md USD, résultat opérationnel ajusté 500 à 530 M ; consensus BPA +8 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">Croissance moyen terme (début du déclin)</td>
+<td style="text-align: center;">2,0 %</td>
+<td style="text-align: center;">5,0 %</td>
+<td style="text-align: center;">8,0 %</td>
+<td style="text-align: center;">Sous le CAGR historique du CA (11,1 %) ; plafond des taux de base 17,1 % (règle A10)</td>
+</tr>
+<tr>
+<td style="text-align: center;">Croissance terminale</td>
+<td style="text-align: center;">2,0 %</td>
+<td style="text-align: center;">2,5 %</td>
+<td style="text-align: center;">2,5 %</td>
+<td style="text-align: center;">≤ taux sans risque 4,93 % et plafond de 2,5 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">Croissance moyenne sur 10 ans (résultat)</td>
+<td style="text-align: center;">1,0 %</td>
+<td style="text-align: center;">4,1 %</td>
+<td style="text-align: center;">6,6 %</td>
+<td style="text-align: center;">Script dcf</td>
+</tr>
+</tbody>
+</table>
+<p><strong>WACC retenu (identique pour les trois scénarios) :</strong> 8,5 % — taux sans risque 4,93 % (Trésor américain, 10 ans, 2026-12-10, Alpha Vantage TREASURY_YIELD, paramètres du cycle 2026-12-15) ; prime de risque marché 4,23 % (Damodaran, Country Default Spreads and Risk Premiums, 5 janvier 2026) ; prime pays 0,23 % (États-Unis, Aa1) ; bêta 0,79 (Damodaran, Betas by Sector US, janvier 2026, industrie Education, où Damodaran classe Stride (classement indname) : désendetté corrigé de la trésorerie 0,72, réendetté avec D/E 12,4 % sur la dette brute de 418 M) ; coût de la dette avant impôt 5,33 % (taux sans risque + écart de 0,40 % de la table Damodaran des notes synthétiques) ; impôt 23,9 % ; poids fonds propres / dette 100 / 0 % (dette nette négative : convention du script).</p>
+<p>Résultats : bas 105,77 USD (valeur terminale 53,7 %), central 140,39 USD (57,9 %), haut 170,54 USD (59,5 %) ; rapport haut / bas 1,61x. Valeur terminale sous 60 % dans les trois cas ; le rapport haut / bas dépasse de peu 1,6. Sensibilité (central, USD par action) :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">WACC \ g</td>
+<td style="text-align: center;">2,0 %</td>
+<td style="text-align: center;">2,5 %</td>
+<td style="text-align: center;">3,0 %</td>
+</tr>
+<tr>
+<td style="text-align: center;">7,5 %</td>
+<td style="text-align: center;">155,44</td>
+<td style="text-align: center;">166,41</td>
+<td style="text-align: center;">179,83</td>
+</tr>
+<tr>
+<td style="text-align: center;">8,0 %</td>
+<td style="text-align: center;">143,29</td>
+<td style="text-align: center;">152,22</td>
+<td style="text-align: center;">162,92</td>
+</tr>
+<tr>
+<td style="text-align: center;">8,5 %</td>
+<td style="text-align: center;">133,03</td>
+<td style="text-align: center;">140,39</td>
+<td style="text-align: center;">149,09</td>
+</tr>
+<tr>
+<td style="text-align: center;">9,0 %</td>
+<td style="text-align: center;">124,23</td>
+<td style="text-align: center;">130,39</td>
+<td style="text-align: center;">137,58</td>
+</tr>
+<tr>
+<td style="text-align: center;">9,5 %</td>
+<td style="text-align: center;">116,62</td>
+<td style="text-align: center;">121,83</td>
+<td style="text-align: center;">127,83</td>
+</tr>
+</tbody>
+</table>
+<p>Lecture : même à 9,5 % de WACC et 2 % de croissance terminale, la valeur (116,62 USD) reste 45 % au-dessus du cours. <strong>Verdict 4.1 : 1.</strong></p>
+<p><strong>Bilan intermédiaire (règle A5) :</strong> non utilisé (aucun nouveau bilan depuis le 10-Q du 2026-10-21 ; actions 42,0 M contre 41,5 M, +1,0 %).</p>
+<p><strong>DCF inversé :</strong> le cours de 80,45 USD implique un WACC de 13,7 %, ou une croissance constante du FCF de −4,1 % par an sur 10 ans, ou une croissance de −16,1 % par an sur les 3 premières années, ou un FCF de départ de 145,5 M (contre 343,7 M sur 12 mois). Le marché intègre une dégradation durable, très inférieure au CAGR historique du CA (11,1 %) et au consensus (CA +2,1 % puis +4,6 %).</p>
+<h4>4.2 Confrontation aux multiples</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Ticker</td>
+<td style="text-align: center;">PER 12 mois à venir</td>
+<td style="text-align: center;">PER exercice en cours (clos le)</td>
+<td style="text-align: center;">VE/EBITDA</td>
+<td style="text-align: center;">Cours/actif net</td>
+</tr>
+<tr>
+<td style="text-align: center;">LOPE (Grand Canyon Education)</td>
+<td style="text-align: center;">9,71x</td>
+<td style="text-align: center;">10,58x (2026-12-31)</td>
+<td style="text-align: center;">7,43x</td>
+<td style="text-align: center;">4,24x</td>
+</tr>
+<tr>
+<td style="text-align: center;">STRA (Strategic Education)</td>
+<td style="text-align: center;">8,34x</td>
+<td style="text-align: center;">7,36x (2026-12-31)</td>
+<td style="text-align: center;">4,18x</td>
+<td style="text-align: center;">0,74x</td>
+</tr>
+<tr>
+<td style="text-align: center;">PRDO (Perdoceo)</td>
+<td style="text-align: center;">8,17x</td>
+<td style="text-align: center;">8,48x (2026-12-31)</td>
+<td style="text-align: center;">3,96x</td>
+<td style="text-align: center;">1,59x</td>
+</tr>
+<tr>
+<td style="text-align: center;">LAUR (Laureate)</td>
+<td style="text-align: center;">13,08x</td>
+<td style="text-align: center;">15,36x (2026-12-31)</td>
+<td style="text-align: center;">8,64x</td>
+<td style="text-align: center;">3,85x</td>
+</tr>
+<tr>
+<td style="text-align: center;">UTI (Universal Technical Institute)</td>
+<td style="text-align: center;">105,67x</td>
+<td style="text-align: center;">406,30x (2027-09-30)</td>
+<td style="text-align: center;">15,65x</td>
+<td style="text-align: center;">3,51x</td>
+</tr>
+<tr>
+<td style="text-align: center;">APEI (American Public Education)</td>
+<td style="text-align: center;">12,20x</td>
+<td style="text-align: center;">13,63x (2026-12-31)</td>
+<td style="text-align: center;">9,52x</td>
+<td style="text-align: center;">2,63x</td>
+</tr>
+<tr>
+<td style="text-align: center;">BFAM (Bright Horizons)</td>
+<td style="text-align: center;">8,23x</td>
+<td style="text-align: center;">9,24x (2026-12-31)</td>
+<td style="text-align: center;">9,16x</td>
+<td style="text-align: center;">3,48x</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Stride (LRN)</strong></td>
+<td style="text-align: center;"><strong>8,68x</strong></td>
+<td style="text-align: center;">8,94x (2027-06-30)</td>
+<td style="text-align: center;">VE/EBIT 6,28x</td>
+<td style="text-align: center;">2,07x</td>
+</tr>
+</tbody>
+</table>
+<p>ATGE (Adtalem) est exclu (refusé par Yahoo) ; 7 pairs exploitables. UTI (105,67x) est une valeur aberrante, sans effet sur la médiane. Médiane du PER 12 mois à venir : 9,71x ; BPA 12 mois à venir de Stride : 9,27 USD ; valeur des comparables : 89,97 USD. Multiple implicite du juste prix du modèle : 140,39 / 9,27 = 15,14x, soit 56 % au-dessus de la médiane. Le modèle dépasse 1,5 fois la valeur des comparables (limite 134,96 USD) : la grille retient la moyenne, soit <strong>115,18 USD</strong> (fourchette 86,78 – 139,92). Explication chiffrée : ramener le juste prix à moins de 30 % de la valeur des comparables (116,96 USD au plus) exigerait un WACC d'environ 9,5 % (121,83 USD ; +1,0 point) ou un FCF de départ nettement inférieur à 274,5 M. Ces hypothèses ne sont pas retenues : le WACC suit les paramètres Damodaran du cycle et le FCF de départ est déjà inférieur de 20 % au rythme 12 mois. Ce sont des choix de méthode, non un fait sourcé : écart traité comme <strong>inexpliqué</strong> (marge 30 %). Réserves : pairs surtout dans l'enseignement supérieur et la petite enfance, pas dans le K-12 virtuel ; BPA de consensus ajusté (hors rémunération en actions : 8,33 USD ajusté contre 7,14 USD dilué en FY2026) ; médiane tirée vers le haut par LAUR et APEI. <strong>Verdict 4.2 : 0</strong> (écart de plus de 50 %).</p>
+<h4>4.3 Marge de sécurité</h4>
+<p>Marge exigée 30 % (25 % de départ, plus 5 points pour l'écart de plus de 30 % avec les comparables sans explication sourcée ; entreprise non cyclique, pas de marché émergent, gouvernance notée 1, valeur terminale 57,9 % &lt; 75 %, confiance élevée). Fair price 115,18 USD, prix d'achat 80,63 USD, cours 80,45 USD : cours en dessous du prix d'achat de 0,2 %, mais la marge est mince : un cours au-dessus de 80,63 USD ferait passer le titre en « bonne entreprise, trop chère ».</p>
+<p><strong>Contexte de cours (clôture du 2026-12-11) :</strong> performances 1 mois +4,3 % / 3 mois −1,9 % / 6 mois −17,7 % / 1 an +26,9 % ; écart au plus haut de clôture d'un an −21,2 % (102,03 USD le 2026-04-22). Réactions aux résultats : 2026-10-20 −3,2 % ; 2026-08-04 +2,6 % ; 2026-04-28 +2,8 % ; 2026-01-27 +14,2 %. Le repli depuis avril 2026 (−21,2 %) n'a pas de cause documentée par une source autorisée ; aucun dépôt SEC depuis le 2026-10-27 ; le −15,0 % du 2026-07-30 suit le départ du PDG (8-K).</p>
+<p><strong>Catalyseurs :</strong> (1) comité d'allocation du capital créé le 2026-10-08 (accord avec Fivespan) ; (2) programme de rachat prolongé jusqu'au 2027-10-31, 500 M autorisés dont 188,7 M utilisés ; (3) échéance des obligations convertibles le 01/09/2027 ; (4) résultats du T2 FY2027 (début 2027) ; (5) stratégie du nouveau PDG.</p>
+<h3>Note et avis</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Section</td>
+<td style="text-align: center;">Points obtenus / possibles</td>
+<td style="text-align: center;">Note /10</td>
+</tr>
+<tr>
+<td style="text-align: center;">1. Macroéconomique et sectoriel (18)</td>
+<td style="text-align: center;">14,5 / 18</td>
+<td style="text-align: center;">8,1</td>
+</tr>
+<tr>
+<td style="text-align: center;">2. Comptable et financier (37)</td>
+<td style="text-align: center;">31,5 / 37</td>
+<td style="text-align: center;">8,5</td>
+</tr>
+<tr>
+<td style="text-align: center;">3. Business model et gouvernance (20)</td>
+<td style="text-align: center;">15,5 / 20</td>
+<td style="text-align: center;">7,8</td>
+</tr>
+<tr>
+<td style="text-align: center;">4. Valorisation (25)</td>
+<td style="text-align: center;">15,5 / 25</td>
+<td style="text-align: center;">6,2</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Note de qualité (sections 1 à 3)</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>8,2</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Note globale</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>7,7</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Points sans donnée (N/A) : 0 / 100 (aucun critère N/A).</p>
+<p><strong>Décision :</strong> ACHAT — qualité ≥ 6,5, aucun critère éliminatoire, cours ≤ prix d'achat (80,45 USD contre un prix d'achat de 80,63 USD et un fair price de 115,18 USD). <strong>Arguments pour :</strong> ROIC de 28,3 % contre un WACC de 8,5 % ; trésorerie nette de 540 M USD hors loyers ; marge opérationnelle de 17,9 % ; PER 12 mois à venir de 8,68x contre 9,71x pour la médiane des pairs ; le cours implique une baisse de 4,1 % par an du FCF pendant 10 ans ; même le scénario bas du modèle vaut 105,77 USD ; rachats de 188,7 M réalisés vers 81,5 USD ; accord avec un fonds activiste et comité d'allocation du capital. <strong>Arguments contre les plus solides :</strong> (1) la croissance s'arrête : CA +4,7 % en FY2026, inscriptions −2,5 % au T1 FY2027, BPA ajusté −9,9 % au T1 ; (2) dépendance au financement public par élève et aux chartes d'écoles, risque politique non quantifiable ; (3) départ brutal du PDG et repli depuis avril 2026 non documenté : une mauvaise nouvelle non identifiée peut exister ; (4) le modèle vaut 56 % de plus que la valeur par les multiples des pairs (89,97 USD) ; (5) le FCF dépend du crédit-bail (190 M) et du capex capitalisé, et la rémunération en actions est de 40 M. <strong>Ce qui changerait l'avis :</strong> nouvelle baisse des inscriptions ou de la marge (résultat opérationnel ajusté sous 500 M), perte d'une charte ou d'un contrat important, nouvelle réglementation sur le financement des écoles virtuelles, ou un cours au-dessus de 115,18 USD (fair price : VENDRE) ; au-dessus de 80,63 USD, le titre ne serait plus un achat.</p>
+<p><strong>Indicateurs à surveiller (règle D4) :</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Indicateur</td>
+<td style="text-align: center;">Valeur actuelle (source, date)</td>
+<td style="text-align: center;">Seuil qui confirme le scénario central</td>
+<td style="text-align: center;">Seuil qui fait basculer vers le scénario bas</td>
+<td style="text-align: center;">Prochaine publication</td>
+</tr>
+<tr>
+<td style="text-align: center;">Résultat opérationnel ajusté FY2027</td>
+<td style="text-align: center;">Guidance 500 à 530 M (communiqué 2026-10-20) ; FY2026 498,4 M</td>
+<td style="text-align: center;">≥ 500 M</td>
+<td style="text-align: center;">&lt; 475 M</td>
+<td style="text-align: center;">Résultats T2 FY2027, date non annoncée</td>
+</tr>
+<tr>
+<td style="text-align: center;">Inscriptions totales</td>
+<td style="text-align: center;">−2,5 % au T1 FY2027 (communiqué 2026-10-20)</td>
+<td style="text-align: center;">Entre −3 % et 0 %</td>
+<td style="text-align: center;">Pire que −5 %</td>
+<td style="text-align: center;">Résultats T2 FY2027, date non annoncée</td>
+</tr>
+<tr>
+<td style="text-align: center;">FCF − SBC (12 mois)</td>
+<td style="text-align: center;">343,7 M au 2026-09-30 [S] ; médiane 3 ans 274,5 M</td>
+<td style="text-align: center;">≥ 274,5 M</td>
+<td style="text-align: center;">&lt; 200 M</td>
+<td style="text-align: center;">10-Q du T2 FY2027, date non annoncée</td>
+</tr>
+<tr>
+<td style="text-align: center;">Revenu par inscription</td>
+<td style="text-align: center;">+7,0 % au T1 FY2027</td>
+<td style="text-align: center;">≥ +5 %</td>
+<td style="text-align: center;">&lt; +2 %</td>
+<td style="text-align: center;">Résultats T2 FY2027, date non annoncée</td>
+</tr>
+</tbody>
+</table>
+<p><em>Analyse informative produite par une IA à partir de données publiques ; elle ne constitue pas un conseil en investissement.</em></p>
+<h3>Limites et données manquantes</h3>
+<p>Aucun critère N/A. Limites : consensus à 3 analystes ; repli depuis avril 2026 non documenté (presse financière non consultée) ; ISIN non vérifié (laissé vide) ; intérêts reçus non retirés du FCF de départ (Yahoo n'en fournit pas) ; FCF 2023 non retraité du crédit-bail ; pair ATGE indisponible ; hypothèses de croissance moyen terme fragiles (hypothèses, pas des faits).</p>
+<h3>Sources</h3>
+<ol>
+<li>Stride, Inc., Form 10-K FY2026 (clos le 30/06/2026), SEC, déposé le 2026-08-05 (bilan, flux p. 66, note Debt p. 89, note Leases, information sectorielle p. 50, risques p. 17-20).</li>
+<li>Stride, Form 10-K FY2025, SEC, déposé le 2025-08-06 (crédit-bail 2024-2025).</li>
+<li>Stride, 8-K et communiqué du 2026-10-20 (T1 FY2027, guidance FY2027)</li>
+<li>Stride, 8-K et communiqué du 2026-08-04 (résultats FY2026)</li>
+<li>Stride, 8-K du 2026-07-30 (départ du PDG, nomination de Robert Knowling)</li>
+<li>Stride, 8-K du 2026-10-09 (accord de coopération Fivespan, comité d'allocation du capital)</li>
+<li>Stride, communiqués du 2026-04-28, 2026-01-27 et 2025-10-28 (guidance FY2026) ; …/000117184326000444/exh_991.htm ; </li>
+<li>Stride, 8-K du 2025-11-03 (programme de rachat de 500 M)</li>
+<li>Stride, DEF 14A déposé le 2026-10-27 (actionnariat, rémunération, gouvernance)</li>
+<li>Damodaran, Country Default Spreads and Risk Premiums (5 janvier 2026) et Betas by Sector US (janvier 2026), paramètres du cycle 2026-12 ; …/Betas.html</li>
+<li>Damodaran, Ratings, Interest Coverage Ratios and Default Spread (janvier 2026)</li>
+<li>Trésor américain, rendement 10 ans du 2026-11-25 (4,85 %), via Alpha Vantage TREASURY_YIELD, paramètres du cycle 2026-12.</li>
+<li>Yahoo Finance via yfinance 1.7.0 (extraction du 2026-11-28), script analyse_donnees.py v1.3.1 ; comptes SEC via API companyfacts.</li>
+</ol>
+  <p class="back" lang="en-US"><a href="ai-automation.html">← Back to the AI &amp; Automation project</a> · <a href="../index.html">Back to overview</a></p>
+</main>
+<footer class="site" lang="en-US">
+  <p>Benoît SIRDEY · Illustrative output of an automated workflow – not investment advice.</p>
+</footer>
+</body>
+</html>

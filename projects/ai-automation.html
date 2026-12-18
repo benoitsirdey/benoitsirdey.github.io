@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI &amp; Automation – automated equity analysis workflow – Benoît SIRDEY</title>
+<meta name="description" content="An autonomous AI-agent pipeline that screens about 11,400 listed equities, writes fundamental analyses and turns them into decisions with a fixed, tested scoring grid.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <p class="nav"><a href="../index.html">← Back to overview</a></p>
+  <h1>AI &amp; Automation – automated equity analysis workflow</h1>
+  <p class="subtitle">Undervalued stock selection pipeline, with a value-trap filter</p>
+</header>
+
+<main>
+  <section aria-labelledby="intro">
+    <h2 id="intro">Introduction</h2>
+    <p>For my own investment research, I wanted to go deeper into equity analysis than my master’s courses allowed. Drawing on those courses and my own research, I first wrote an analysis sheet: the few criteria that, as an individual investor, I find relevant to decide whether to buy a stock. It is designed for my own use, not for an institution.</p>
+    <p>The next question was scale: nobody can analyze every listed company by hand. So I automated the process. A Python script screens a global universe, roughly the MSCI World plus emerging markets, with ratios adapted to each sector, and deliberately leaves out the top 10% of the ranking, where value traps tend to concentrate. About 50 candidates then go through a fully guided AI analysis: the data comes from separate scripts, every figure is sourced, and a fixed scoring grid gives the decision. I review each report in depth.</p>
+    <p>What this project shows is workflow automation with AI: prompt and instruction design, cloud scheduling, connectors to data sources, and the safeguards that keep the AI from inventing numbers.</p>
+  </section>
+
+  <section aria-labelledby="context">
+    <h2 id="context">Context</h2>
+    <p>A single investor cannot cover a global universe of more than 11,000 listed stocks with consistent criteria. Cheap stocks are not always bargains: low multiples often hide value traps (declining businesses, weak earnings quality, high leverage), so every cheap stock needs a deeper, repeatable analysis.</p>
+  </section>
+
+  <section aria-labelledby="built">
+    <h2 id="built">What I built</h2>
+    <h3>Architecture</h3>
+<pre class="diagram">  Orchestrator ── scheduled AI agent (Claude), runs hourly in the cloud;
+       │           reads a state file and a lock, resumes where it stopped
+       ▼
+  Screening ── deterministic Python script, full universe (~11,400 stocks):
+       │       scores within sector groups, diversification caps
+       │       → up to 50 value candidates + 5 "unprofitable growth" candidates
+       ▼
+  Analysis ── the agent collects data through scripts (market data, SEC filings,
+       │      investor-relations reports) and writes a three-part analysis:
+       │      environment, financials, competitive position
+       ▼
+  Scoring grid ── Python: 100-point weighted grid, knock-out criteria,
+       │          fair value and maximum buy price (no arithmetic by the AI)
+       ▼
+  Delivery ── spreadsheet + summary e-mail to the owner
+       │
+       └── Monthly self-assessment vs. a benchmark (MSCI World ETF);
+           any change of method needs the owner's written approval</pre>
+
+    <h3>Operating cycle</h3>
+    <ul>
+      <li>Two cycles a month: screening on the 28th, delivery on the 1st; follow-up review of earlier recommendations on the 13th, delivery on the 15th.</li>
+      <li>Valuation parameters frozen for the whole cycle: risk-free rate, equity risk premium, country risk premiums, Damodaran sector betas.</li>
+      <li>Human-in-the-loop modes: a supervisor mode for questions and approvals, and a manual mode that analyzes one stock on request.</li>
+    </ul>
+
+    <h3>Key design rules</h3>
+    <ul>
+      <li><strong>Resumable runs.</strong> State, lock and retry logic let a run cut short by an outage or a usage limit resume exactly where it stopped.</li>
+      <li><strong>Frozen, tested method.</strong> Screening rules, weights and thresholds live in protected code; they change only after written approval, with tests, a commit and a change-log entry.</li>
+      <li><strong>No invented numbers.</strong> Every figure must come from a script, a company filing or an authorized source, with its reference; otherwise it is written “N/A”.</li>
+      <li><strong>Value-trap filter.</strong> Knock-out criteria on ROIC minus WACC, debt and earnings quality. Possible decisions: buy, too expensive, insufficient quality, value trap, inconclusive.</li>
+      <li><strong>Self-evaluation loop.</strong> Recommendations are tracked at 3, 6 and 12 months against the benchmark; a bias correction is allowed only after at least 30 “buy” calls and 6 months of history.</li>
+      <li><strong>Safety boundaries.</strong> The scheduled pipeline has no broker access and sends e-mail only to its owner.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <p>A task that was out of reach by hand now runs on its own every month:</p>
+    <table>
+      <thead><tr><th>Metric</th><th>Order of magnitude</th></tr></thead>
+      <tbody>
+        <tr><td>Universe screened per monthly run</td><td>about 11,400 listed instruments</td></tr>
+        <tr><td>Screening run time</td><td>about 4 hours</td></tr>
+        <tr><td>Stocks analyzed per monthly cycle</td><td>up to 55</td></tr>
+        <tr><td>Time per analysis</td><td>about 5 minutes (median)</td></tr>
+        <tr><td>Full monthly cycle (screening + analyses)</td><td>about one day, unattended</td></tr>
+        <tr><td>Codebase</td><td>about 6,500 lines of Python and 2,000 lines of tests</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof">Proof</h2>
+    <p class="disclaimer">Illustrative output of an automated workflow – not investment advice. Figures are those of each analysis date and are not updated.</p>
+
+    <h3>Screening output (extract of the summary sheet)</h3>
+    <p>One row per analyzed stock; two rows shown, one “buy” and one rejected as a value trap. Columns condensed and translated; links removed.</p>
+    <table>
+      <thead>
+        <tr><th>Company</th><th>Sector</th><th>Decision</th><th class="num">Overall /10</th><th class="num">Quality /10</th><th class="num">Price vs. max buy price</th><th>Rationale</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stride, Inc. (LRN)</td><td>Consumer defensive</td><td>Buy</td><td class="num">7.7</td><td class="num">8.2</td><td class="num">−0.2%</td>
+          <td>ROIC of 28.3% against a WACC of 8.5% and net cash of USD 540m; price well below fair value and just under the maximum buy price (30% margin of safety).</td>
+        </tr>
+        <tr>
+          <td>TAL Education Group (TAL)</td><td>Consumer defensive</td><td>No buy – value trap</td><td class="num">6.2</td><td class="num">5.3</td><td class="num">−30.6%</td>
+          <td>ROIC − WACC spread negative in three of the last four fiscal years: the knock-out criterion applies despite a 50% discount to fair value.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>The second row shows the value-trap filter at work: the stock looked cheap on price alone, but the grid rejected it on returns on capital.</p>
+
+    <h3>Full analysis report</h3>
+    <p>The complete report behind the first row, as the pipeline wrote it (in French): key data and sources, 23 scored criteria in four sections, intrinsic value, multiples, margin of safety, final score and decision, limits and missing data.</p>
+    <p><a href="sample-analysis.html">Open the sample analysis report</a></p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <ul>
+      <li>AI: Anthropic Claude via Claude Code – scheduled cloud agent and interactive sessions</li>
+      <li>Python 3.13: pandas, NumPy, yfinance, openpyxl, requests</li>
+      <li>Data: Yahoo Finance (yfinance), SEC EDGAR APIs, Damodaran datasets (NYU Stern), Alpha Vantage, company investor-relations sites</li>
+      <li>Integrations: Google Drive, Sheets and Docs; Gmail</li>
+      <li>Engineering: Git and GitHub (private repository), Bash, pyflakes, custom test suites, JSON state machine with locking</li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="../index.html">← Back to overview</a></p>
+</main>
+
+<footer class="site">
+  <p>Benoît SIRDEY · Illustrative output of an automated workflow – not investment advice.</p>
+</footer>
+</body>
+</html>

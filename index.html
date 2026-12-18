@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benoît SIRDEY – Portfolio</title>
+<meta name="claude:search" content="A one-column, black-and-white portfolio site that backs up the skills on a finance resume. The home page lists four projects, each opening a page with context, approach, results, screenshots and annotated code. Similar to a developer portfolio or project showcase.">
+
+<meta name="description" content="Benoît SIRDEY – finance portfolio: VBA, Power BI, Python, AI and workflow automation projects.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <h1>Benoît SIRDEY</h1>
+  <p class="subtitle">Finance portfolio – proof of the skills listed on my resume</p>
+</header>
+
+<main>
+  <section aria-labelledby="about">
+    <h2 id="about">Profile</h2>
+    <p>This site presents a selection of projects I have worked on. Each page backs up a skill listed on my resume, with the context, my approach, the results and excerpts of the code.</p>
+  </section>
+
+<!--
+  RECOMMENDATIONS – hidden until the letter is available.
+  To publish it: remove the comment markers around this block. It is placed first on purpose.
+
+  <section aria-labelledby="recommendations">
+    <h2 id="recommendations">Recommendations</h2>
+    <blockquote>
+      <p>[Recommendation text]</p>
+      <p>– [Name, title, organization, date]</p>
+    </blockquote>
+  </section>
+-->
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3><a href="projects/vba-powerbi.html">VBA + Power BI – claims workflow automation</a></h3>
+        <p>An Outlook macro turns claim e-mail chains into a semester workbook, which feeds a Power BI dashboard (demo built on fictitious data).</p>
+        <p class="skills">Skills: Outlook/Excel VBA, data modeling, Power Query (M), DAX, dashboard design</p>
+      </li>
+      <li>
+        <h3><a href="projects/qmf-monte-carlo.html">Quantitative Methods for Finance – Monte Carlo (VBA) and GBM (Python)</a></h3>
+        <p>Academic project: Monte Carlo simulation of a portfolio driven by a VBA loop, with a statistical test of the result, and a multi-asset GBM risk engine in Python.</p>
+        <p class="skills">Skills: VBA, Monte Carlo simulation, geometric Brownian motion, VaR / Expected Shortfall, Python (pandas, NumPy)</p>
+      </li>
+      <li>
+        <h3><a href="projects/python-morning-brief.html">Python – automated financial morning brief (v1)</a></h3>
+        <p>An early script that collected market headlines every morning, had an AI model summarize them and e-mailed the brief.</p>
+        <p class="skills">Skills: Python, web scraping (Selenium, BeautifulSoup), language-model API, SMTP automation</p>
+      </li>
+      <li>
+        <h3><a href="projects/ai-automation.html">AI &amp; Automation – automated equity analysis workflow</a></h3>
+        <p>An autonomous AI-agent pipeline that screens about 11,400 listed equities, writes fundamental analyses and scores them with a fixed, tested grid.</p>
+        <p class="skills">Skills: agentic AI (Claude), Python, financial data APIs, valuation (DCF, WACC), testing and version control</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <p>Benoît SIRDEY · Static site, no cookies, no tracking. All data shown is public, fictitious or anonymized.</p>
+</footer>
+</body>
+</html>

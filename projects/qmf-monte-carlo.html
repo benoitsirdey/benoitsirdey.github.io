@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantitative Methods for Finance – Monte Carlo (VBA) and GBM (Python) – Benoît SIRDEY</title>
+<meta name="description" content="Academic project: Monte Carlo simulation of a portfolio driven by VBA, statistical test of the simulated mean, and a multi-asset geometric Brownian motion risk engine in Python.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <p class="nav"><a href="../index.html">← Back to overview</a></p>
+  <h1>Quantitative Methods for Finance – Monte Carlo (VBA) and GBM (Python)</h1>
+  <p class="subtitle">Academic project, Quantitative Methods for Finance course</p>
+</header>
+
+<main>
+  <section aria-labelledby="intro">
+    <h2 id="intro">Introduction</h2>
+    <p>This project comes from the Quantitative Methods for Finance course at my business school. Starting from about five years of daily prices for twelve large US stocks, I ran a full set of quantitative analyses on a portfolio: return and risk statistics, Value at Risk, covariance-based optimization, statistical tests, bootstrapping and a logistic regression.</p>
+    <p>This page focuses on one part of it: a Monte Carlo simulation driven by a VBA macro, which recalculates the model a thousand times, stores every outcome and lets me test the result statistically. A Python script that extends the simulation to twelve correlated assets is presented more briefly at the end.</p>
+  </section>
+
+  <p>On this page: <a href="#vba">Part 1 – Monte Carlo in Excel and VBA</a> · <a href="#python">Part 2 – Multi-asset GBM in Python</a></p>
+
+  <section aria-labelledby="context">
+    <h2 id="context">Context</h2>
+    <p>The course project asked for a simulation of the value of an equity portfolio over one year, and for a check that the simulation behaves as the model predicts. A single spreadsheet draw gives one path; a risk view needs hundreds of paths, stored and analyzed. The portfolio holds twelve large US stocks (pharma, energy, autos, technology, industrials, investment banks).</p>
+  </section>
+
+  <section aria-labelledby="built">
+    <h2 id="built">What I built</h2>
+
+    <h3 id="vba">Part 1 – Monte Carlo in Excel, driven by VBA</h3>
+    <ul>
+      <li><strong>Model sheet.</strong> A monthly discretization of geometric Brownian motion, ΔS = μ·S·Δt + σ·S·√Δt·ε, with Δt = 1/12, ε = <code>NORMSINV(RAND())</code> and a starting value of 100 million. The 12-month gain is computed in one cell.</li>
+      <li><strong>VBA loop.</strong> A macro recalculates the model sheet 1,000 times and writes each 12-month gain to a results sheet. Screen updating and events are switched off during the loop for speed.</li>
+      <li><strong>Interpretation sheet.</strong> Each result is converted to a return, compared with the normal density, and the empirical mean is tested against the input expected return with a one-sided z-test at α = 5%.</li>
+      <li><strong>Daily variant.</strong> A second workbook applies the same loop to a 252-day price path of the twelve-stock weighted portfolio, built from each stock’s price and weight.</li>
+    </ul>
+
+    <h3 id="python">Part 2 – Multi-asset GBM risk engine in Python</h3>
+    <p>A command-line script that moves the same exercise from one aggregated path to twelve correlated assets:</p>
+    <ol>
+      <li><strong>Data.</strong> Loads one price sheet per stock from the course workbook, cleans dates and prices, and keeps the dates common to all assets.</li>
+      <li><strong>Calibration.</strong> Daily log-returns give the drift vector, the volatilities and the covariance matrix, annualized over 252 trading days.</li>
+      <li><strong>Scenarios.</strong> A <em>base</em> scenario uses the estimated parameters; a <em>stress</em> scenario lowers the drift of three stocks and scales the volatility of three others, with the covariance matrix rescaled consistently.</li>
+      <li><strong>Simulation.</strong> 10,000 paths over 252 days; correlated shocks come from the Cholesky factor of the covariance matrix; fixed random seed for reproducibility.</li>
+      <li><strong>Risk metrics.</strong> The weighted portfolio is normalized to 1 at t0; the script reports the expected final value, its volatility, the 95% Value at Risk (5th percentile of the final value) and the 95% Expected Shortfall (mean of the values below it).</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <h3>Monte Carlo workbook (1,000 stored iterations)</h3>
+    <table>
+      <thead><tr><th>Statistic</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Starting value</td><td class="num">100.00m</td></tr>
+        <tr><td>Input expected annual return (μ)</td><td class="num">21.046%</td></tr>
+        <tr><td>Mean simulated 12-month gain</td><td class="num">21.05m (21.052%)</td></tr>
+        <tr><td>Standard deviation of the gain</td><td class="num">1.14m</td></tr>
+        <tr><td>5th / 95th percentile of the gain</td><td class="num">19.18m / 22.88m</td></tr>
+        <tr><td>Test statistic U<sub>obs</sub> (H0: mean = μ)</td><td class="num">0.018</td></tr>
+        <tr><td>Critical value at α = 5% (one-sided)</td><td class="num">1.645</td></tr>
+      </tbody>
+    </table>
+    <p>U<sub>obs</sub> is far below the critical value: the simulated mean is consistent with the input drift, which validates the implementation of the simulation loop.</p>
+    <h3>Python engine</h3>
+    <p>For each run the script prints the scenario, horizon, number of paths, the four risk metrics (expected value, volatility, VaR 95%, ES 95%, all expressed on a portfolio normalized to 1) and the weights used, and saves every simulated portfolio path to a spreadsheet for charting.</p>
+  </section>
+
+  <section aria-labelledby="proof">
+    <h2 id="proof">Proof</h2>
+
+    <figure>
+      <img src="../assets/img/qmf-mc-histogram.png" alt="Histogram of 1,000 simulated 12-month gains, centered on 21.05 million, with the 5th percentile at 19.18 million and the 95th at 22.88 million." width="1200" height="630">
+      <figcaption>Distribution of the 1,000 iterations stored by the VBA loop (re-plotted from the workbook’s results sheet).</figcaption>
+    </figure>
+
+    <h3>Model sheet (first rows)</h3>
+    <table>
+      <thead><tr><th>Month</th><th>S (value)</th><th>ε</th><th>ΔS</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>100,000,000</code></td><td><code>=NORMSINV(RAND())</code></td><td><code>=$B$1*$B$3*B6+$B$2*SQRT($B$3)*B6*C6</code></td></tr>
+        <tr><td>2</td><td><code>=B6+D6</code></td><td><code>=NORMSINV(RAND())</code></td><td><code>=$B$1*$B$3*B7+$B$2*SQRT($B$3)*B7*C7</code></td></tr>
+        <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+        <tr><td colspan="4">12-month gain: <code>=B17-B6</code> (B1 = μ, B2 = σ, B3 = Δt = 1/12)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>VBA – the simulation loop</h3>
+<pre><code>Sub MonteCarlo_F5()
+    Dim i As Long, n As Long
+    Dim result As Double
+    Dim wsSource As Worksheet, wsResults As Worksheet
+
+    Set wsSource = ThisWorkbook.Sheets("Feuil1")    ' sheet holding the model
+    Set wsResults = ThisWorkbook.Sheets("Feuil2")   ' sheet storing the results
+    n = 1000                                        ' number of iterations
+
+    wsResults.Range("A1").Value = "Iteration"
+    wsResults.Range("B1").Value = "Result (Feuil1!F5)"
+
+    ' Faster loop: no screen refresh, no event handlers
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+
+    For i = 1 To n
+        wsSource.Calculate                          ' new random draws
+        result = wsSource.Range("F5").Value         ' 12-month gain
+        wsResults.Cells(i + 1, 1).Value = i
+        wsResults.Cells(i + 1, 2).Value = result
+    Next i
+
+    Application.ScreenUpdating = True
+    Application.EnableEvents = True
+    MsgBox "Simulation complete: " &amp; n &amp; " results stored in " &amp; wsResults.Name
+End Sub</code></pre>
+
+    <h3>Test of the simulated mean (interpretation sheet)</h3>
+<pre><code>Empirical mean   =SUM(C2:C1001)/1000            ' mean simulated return
+U_obs            =SQRT(1000)*((G5-G2)/I2)       ' (mean - mu) / (sd / sqrt(n))
+Decision         reject H0 if U_obs &gt;= u*, with u* = N^-1(1 - alpha), alpha = 5%</code></pre>
+
+    <h3>Python – calibration from log-returns</h3>
+<pre><code>def estimate_gbm_params(price_mat, trading_days_per_year):
+    assets = [c for c in price_mat.columns if c != "Date"]
+    log_returns = np.log(price_mat[assets]).diff().dropna()
+    mu_daily    = log_returns.mean(axis=0).values
+    sigma_daily = log_returns.std(axis=0, ddof=1).values
+    cov_daily   = log_returns.cov().values
+    return {
+        "assets": assets,
+        "mu_daily": mu_daily, "sigma_daily": sigma_daily, "cov_daily": cov_daily,
+        "mu_ann": mu_daily * trading_days_per_year,
+        "sigma_ann": sigma_daily * math.sqrt(trading_days_per_year),
+        "cov_ann": cov_daily * trading_days_per_year,
+    }</code></pre>
+
+    <h3>Python – correlated paths with a Cholesky factor</h3>
+<pre><code>def simulate_gbm_paths_multi(S0_vec, mu_daily_vec, cov_daily_mat, horizon_days, n_sims, seed):
+    rng = np.random.default_rng(seed)               # reproducible runs
+    chol = np.linalg.cholesky(cov_daily_mat)        # covariance = L @ L.T
+    paths = np.zeros((horizon_days + 1, n_sims, len(S0_vec)))
+    paths[0] = S0_vec[None, :]
+    logS = np.log(paths[0])
+    for t in range(1, horizon_days + 1):
+        z = rng.normal(size=(n_sims, len(S0_vec))) @ chol.T   # correlated shocks
+        logS = logS + mu_daily_vec[None, :] + z               # mu = mean daily log-return
+        paths[t] = np.exp(logS)
+    return paths</code></pre>
+
+    <h3>Python – stress scenario and risk metrics</h3>
+<pre><code># Stress: scale the volatility of asset i by k, and its covariances consistently
+cov_daily[i, i] *= k ** 2
+for j in range(n_assets):
+    if j != i:
+        cov_daily[i, j] *= k
+        cov_daily[j, i] *= k
+
+def risk_metrics(port_paths, alpha=0.95):
+    final_vals = port_paths[-1, :]                  # portfolio normalized to 1 at t0
+    var_level = np.quantile(final_vals, 1 - alpha)  # 5th percentile of final value
+    tail = final_vals[final_vals &lt;= var_level]
+    return {
+        "expected_portfolio_value": final_vals.mean(),
+        "vol_portfolio_value": final_vals.std(ddof=1),
+        "VaR": var_level,
+        "ES": tail.mean() if tail.size else final_vals.min(),
+    }</code></pre>
+    <p>Code excerpts are condensed from the original files (same logic, fewer lines); comments and labels are translated into English.</p>
+    <p>See also: the <a href="vba-powerbi.html">VBA + Power BI project</a> for production VBA (Outlook automation, error handling, de-duplication).</p>
+  </section>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">Tools</h2>
+    <ul>
+      <li>Excel and VBA (worksheet recalculation loop, statistical functions)</li>
+      <li>Python 3: pandas, NumPy, argparse</li>
+      <li>Methods: geometric Brownian motion, Monte Carlo simulation, Cholesky decomposition, z-test, Value at Risk, Expected Shortfall</li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="../index.html">← Back to overview</a></p>
+</main>
+
+<footer class="site">
+  <p>Benoît SIRDEY · Academic project; prices are public market data.</p>
+</footer>
+</body>
+</html>
